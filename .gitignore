@@ -1,0 +1,20 @@
+# Private Notizen, Pläne und Berichte
+_privat/
+
+# Lokale Anweisungen für Claude Code
+CLAUDE.md
+CLAUDE.local.md
+.claude/settings.local.json
+
+# Datenbanken, Archive, Logs
+*.db
+*.litedb
+*.zip
+*.log
+
+# Geheimnisse
+.env
+secrets.yaml
+
+# Laufzeitdaten
+data/
