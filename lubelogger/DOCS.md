@@ -1,0 +1,66 @@
+# LubeLogger – Anleitung
+
+LubeLogger ist ein Fahrzeugbuch für Wartungen, Reparaturen, Tankvorgänge, Kosten und Erinnerungen.
+Diese App startet das offizielle LubeLogger-Image unverändert und macht es über die
+Home-Assistant-Seitenleiste erreichbar.
+
+> **Vorabversion 0.1.0:** Die Oberfläche lädt über die Seitenleiste noch nicht vollständig
+> (siehe „Bekannte Grenzen“). Bitte noch keine echten Daten eingeben.
+
+## Installation
+
+1. Einstellungen → Apps → App-Store → ⋮ → Repositories: die Adresse dieses Repos hinzufügen.
+2. Im App-Store „LubeLogger“ auswählen und installieren. Home Assistant baut die App dabei
+   selbst; das kann einige Minuten dauern.
+3. Die App starten und „In Seitenleiste anzeigen“ einschalten.
+4. In der Seitenleiste erscheint der Eintrag „Fahrzeuge“.
+
+## Optionen
+
+| Option | Standard | Bedeutung |
+|---|---|---|
+| `locale` | `de-DE` | Zahlen-, Datums- und Währungsformat (z. B. `de-DE`, `de-AT`, `en-US`). Ändert **nicht** die Sprache der Oberfläche. |
+
+Ein ungültiger Wert (z. B. `de_DE` mit Unterstrich) wird von Home Assistant abgelehnt.
+
+## Ersteinrichtung
+
+- In LubeLogger unter Einstellungen die Option **„Enable Authentication“ (Authentifizierung
+  aktivieren) ausgeschaltet lassen.** Die Zugangskontrolle übernimmt Home Assistant.
+- Wichtig: Jeder HA-Nutzer, der die Seitenleiste „Fahrzeuge“ öffnen kann, hat in LubeLogger
+  volle Administratorrechte. Alle teilen sich dieselben Fahrzeuge.
+- Einstellungen im LubeLogger-„Server Settings Configurator“ haben Vorrang vor den App-Optionen
+  (z. B. für das Zahlenformat). Im Zweifel dort nichts ändern.
+
+## Daten und Backup
+
+- Alle LubeLogger-Daten (Datenbank, Bilder, Dokumente, Einstellungen, Übersetzungen, Themes)
+  und die Schlüssel für Anmelde-Cookies liegen im Datenordner der App.
+- Dieser Ordner ist im Home-Assistant-Backup enthalten. Die App wird für ein Backup kurz
+  gestoppt (`backup: cold`), damit die Datenbank in einem sauberen Zustand gesichert wird.
+
+## Bekannte Grenzen
+
+- **Version 0.1.0:** Links, Skripte und Styles werden über die Seitenleiste noch nicht
+  vollständig geladen. Das wird in einer der nächsten Versionen behoben.
+- Nur Architektur amd64.
+- Kein Zugriff über einen eigenen Port oder von außerhalb von Home Assistant.
+- Die Oberfläche ist vorerst Englisch.
+- Live-Aktualisierung zwischen mehreren offenen Browsern (WebSocket) ist ausgeschaltet.
+- Hochgeladene Dateien dürfen höchstens 100 MB groß sein.
+
+## Fehlersuche
+
+Im Reiter „Protokoll“ der App müssen nach dem Start diese Zeilen stehen:
+
+- `LubeLogger gestartet`
+- `nginx gestartet`
+- `Now listening on: http://127.0.0.1:8080`
+
+Häufige Meldungen:
+
+| Meldung | Bedeutung |
+|---|---|
+| `… ist ein nicht leerer Ordner. Nichts gelöscht – App wird gestoppt.` | Die App wollte einen Datenordner verbinden, dort lagen aber schon Dateien. Es wurde nichts gelöscht. Bitte ein Problem im Repo melden. |
+| `Ein Prozess hat sich beendet (Code …) – App wird gestoppt.` | LubeLogger oder nginx ist abgestürzt. Die Zeilen davor im Protokoll zeigen den Grund. |
+| `… options.json fehlt` | Die App-Optionen konnten nicht gelesen werden. App neu starten. |

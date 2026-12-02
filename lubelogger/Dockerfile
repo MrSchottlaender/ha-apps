@@ -1,0 +1,21 @@
+# Basis: offizielles LubeLogger-Image, fest gepinnt (Update = diese Zeile ändern)
+FROM ghcr.io/hargata/lubelogger:v1.7.5
+
+# nginx (Ingress-Proxy) und jq (liest die App-Optionen)
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends nginx jq \
+ && rm -rf /var/lib/apt/lists/* \
+ && rm -f /etc/nginx/sites-enabled/default
+
+COPY nginx.conf /etc/nginx/nginx.conf
+COPY run.sh /run.sh
+
+# Windows-Zeilenenden entfernen, Skript ausführbar machen, nginx-Konfiguration prüfen
+RUN sed -i 's/\r$//' /run.sh \
+ && chmod +x /run.sh \
+ && nginx -t
+
+WORKDIR /App
+ENTRYPOINT ["/run.sh"]
+# Upstream-CMD (./CarCareTracker) leeren, run.sh startet LubeLogger selbst
+CMD []
