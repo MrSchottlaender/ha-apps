@@ -57,6 +57,9 @@ Im Reiter „Protokoll“ der App müssen nach dem Start diese Zeilen stehen:
 - `nginx gestartet`
 - `Now listening on: http://127.0.0.1:8080`
 
+Beim allerersten Start legt LubeLogger seine Ordner an (Zeilen „Created … directory“). Bei
+späteren Starts fehlen diese Zeilen – das ist richtig.
+
 Häufige Meldungen:
 
 | Meldung | Bedeutung |
@@ -64,3 +67,5 @@ Häufige Meldungen:
 | `… ist ein nicht leerer Ordner. Nichts gelöscht – App wird gestoppt.` | Die App wollte einen Datenordner verbinden, dort lagen aber schon Dateien. Es wurde nichts gelöscht. Bitte ein Problem im Repo melden. |
 | `Ein Prozess hat sich beendet (Code …) – App wird gestoppt.` | LubeLogger oder nginx ist abgestürzt. Die Zeilen davor im Protokoll zeigen den Grund. |
 | `… options.json fehlt` | Die App-Optionen konnten nicht gelesen werden. App neu starten. |
+| `Storing keys in a directory '/root/.aspnet/DataProtection-Keys' that may not be persisted outside of the container …` | Harmlos. Allgemeiner Hinweis von ASP.NET Core. Die App leitet diesen Ordner in ihren Datenordner um; die Schlüssel bleiben bei Neustart und Update erhalten und sind im Backup. |
+| `Created translations directory` erscheint beim ersten Start zweimal | Harmlos. Schreibfehler in LubeLogger: Beim Anlegen des Ordners `temp` wird der falsche Name ausgegeben. Alle Ordner werden richtig angelegt. |
