@@ -4,8 +4,8 @@ LubeLogger ist ein Fahrzeugbuch für Wartungen, Reparaturen, Tankvorgänge, Kost
 Diese App startet das offizielle LubeLogger-Image unverändert und macht es über die
 Home-Assistant-Seitenleiste erreichbar.
 
-> **Vorabversion 0.1.0:** Die Oberfläche lädt über die Seitenleiste noch nicht vollständig
-> (siehe „Bekannte Grenzen“). Bitte noch keine echten Daten eingeben.
+> **Vorabversion 0.2.0:** Die Oberfläche funktioniert über die Seitenleiste, ist aber noch
+> nicht vollständig getestet (siehe „Bekannte Grenzen“). Bitte noch keine echten Daten eingeben.
 
 ## Installation
 
@@ -41,13 +41,15 @@ Ein ungültiger Wert (z. B. `de_DE` mit Unterstrich) wird von Home Assistant abg
 
 ## Bekannte Grenzen
 
-- **Version 0.1.0:** Links, Skripte und Styles werden über die Seitenleiste noch nicht
-  vollständig geladen. Das wird in einer der nächsten Versionen behoben.
 - Nur Architektur amd64.
 - Kein Zugriff über einen eigenen Port oder von außerhalb von Home Assistant.
 - Die Oberfläche ist vorerst Englisch.
 - Live-Aktualisierung zwischen mehreren offenen Browsern (WebSocket) ist ausgeschaltet.
 - Hochgeladene Dateien dürfen höchstens 100 MB groß sein.
+- „Copy Link Address“ bei Anhängen und das Kopieren eines Pfads auf der API-Seite liefern nur
+  den Pfad (z. B. `/documents/…`) ohne die Home-Assistant-Adresse.
+- QR-Codes enthalten die interne Seitenleisten-Adresse von Home Assistant. Sie funktionieren nur
+  auf Geräten, die in Home Assistant angemeldet sind.
 
 ## Fehlersuche
 
@@ -56,6 +58,9 @@ Im Reiter „Protokoll“ der App müssen nach dem Start diese Zeilen stehen:
 - `LubeLogger gestartet`
 - `nginx gestartet`
 - `Now listening on: http://127.0.0.1:8080`
+
+Erscheint die Seite ohne Farben und Formatierung oder reagieren Schaltflächen nicht: App neu
+starten und die Seite im Browser neu laden (Strg+F5).
 
 Beim allerersten Start legt LubeLogger seine Ordner an (Zeilen „Created … directory“). Bei
 späteren Starts fehlen diese Zeilen – das ist richtig.

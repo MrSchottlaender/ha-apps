@@ -9,6 +9,8 @@ RUN apt-get update \
 
 COPY nginx.conf /etc/nginx/nginx.conf
 COPY run.sh /run.sh
+# Browser-Helfer für Ingress-Pfade (nginx liefert ihn unter /__ha-ingress/helfer.js aus)
+COPY ingress-helfer.js /usr/share/lubelogger-app/ingress-helfer.js
 
 # Windows-Zeilenenden entfernen, Skript ausführbar machen, nginx-Konfiguration prüfen
 RUN sed -i 's/\r$//' /run.sh \

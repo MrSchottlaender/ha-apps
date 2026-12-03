@@ -1,6 +1,12 @@
 # Changelog
 
-## Unveröffentlicht
+## 0.2.0 – 2026-12-03
+
+- Ingress: Links, Skripte, Styles, Bilder, Anfragen und Downloads funktionieren über die Seitenleiste
+- Gespeicherte Pfade von Bildern und Anhängen bleiben unverändert (ohne Seitenleisten-Adresse)
+- LubeLogger 1.7.5 (unverändert)
+
+## 0.1.0 – 2026-12-03
 
 - Erste Fassung (0.1.0) auf Basis von LubeLogger 1.7.5 (offizielles Image, unverändert)
 - Zugriff nur über die HA-Seitenleiste (Ingress); LubeLogger lauscht nur intern

@@ -1,0 +1,111 @@
+# Wächter-Liste der Ingress-Regeln (nginx.conf, R1-R10) für LubeLogger v1.7.5
+# Jede Zeile: Regel, gesuchter Text (wörtlich), Datei im LubeLogger-Quellcode (hargata/lubelog), erwartete Anzahl.
+# Ändert sich bei einer neuen LubeLogger-Version eine Anzahl oder kommt eine Datei dazu,
+# müssen die Regeln in nginx.conf geprüft werden. Durchsucht: Views/, wwwroot/js/, wwwroot/css/.
+# R2/R3 greifen auf die fertige HTML-Seite; gezählt werden die Quelltext-Formen "/, "~/ (Razor) und "@ (Wert zur Laufzeit).
+# KONTROLLE: Muster, die keine Regel abdeckt. Soll-Anzahl je Muster über alle Dateien (meist 0).
+regel	muster	datei	anzahl
+R1	<head>	Views/Shared/_Layout.cshtml	1
+R2	href="/	Views/Error/401.cshtml	1
+R2	href="/	Views/Error/403.cshtml	1
+R2	href="/	Views/Error/404.cshtml	1
+R2	href="/	Views/Error/500.cshtml	1
+R2	href="/	Views/Home/Index.cshtml	1
+R2	href="/	Views/Home/_Settings.cshtml	1
+R2	href="/	Views/Login/ForgotPassword.cshtml	2
+R2	href="/	Views/Login/Index.cshtml	2
+R2	href="/	Views/Login/OpenIDRegistration.cshtml	2
+R2	href="/	Views/Login/Registration.cshtml	1
+R2	href="/	Views/Login/ResetPassword.cshtml	1
+R2	href="~/	Views/Shared/_Layout.cshtml	15
+R2	href="@	Views/Files/_AttachmentPreview.cshtml	5
+R2	href="@	Views/Login/OpenIDRegistration.cshtml	1
+R2	href="@	Views/Vehicle/Collision/_CollisionRecords.cshtml	1
+R2	href="@	Views/Vehicle/Equipment/_EquipmentRecords.cshtml	1
+R2	href="@	Views/Vehicle/Gas/_Gas.cshtml	1
+R2	href="@	Views/Vehicle/Note/_Notes.cshtml	1
+R2	href="@	Views/Vehicle/Odometer/_OdometerRecords.cshtml	1
+R2	href="@	Views/Vehicle/Report/_VehicleImageMap.cshtml	1
+R2	href="@	Views/Vehicle/Service/_ServiceRecords.cshtml	1
+R2	href="@	Views/Vehicle/Supply/_SupplyRecords.cshtml	1
+R2	href="@	Views/Vehicle/Tax/_TaxRecords.cshtml	1
+R2	href="@	Views/Vehicle/Upgrade/_UpgradeRecords.cshtml	1
+R3	src="/	Views/Home/_GarageDisplay.cshtml	2
+R3	src="/	Views/Home/_Settings.cshtml	1
+R3	src="~/	Views/API/Index.cshtml	1
+R3	src="~/	Views/Home/Index.cshtml	6
+R3	src="~/	Views/Home/Setup.cshtml	1
+R3	src="~/	Views/Kiosk/Index.cshtml	4
+R3	src="~/	Views/Login/ForgotPassword.cshtml	1
+R3	src="~/	Views/Login/Index.cshtml	1
+R3	src="~/	Views/Login/OpenIDRegistration.cshtml	1
+R3	src="~/	Views/Login/Registration.cshtml	1
+R3	src="~/	Views/Login/ResetPassword.cshtml	1
+R3	src="~/	Views/Shared/_Layout.cshtml	7
+R3	src="~/	Views/Shared/_ValidationScriptsPartial.cshtml	2
+R3	src="~/	Views/Vehicle/Index.cshtml	18
+R3	src="@	Views/API/Index.cshtml	1
+R3	src="@	Views/Admin/Index.cshtml	1
+R3	src="@	Views/Files/_AttachmentPreview.cshtml	1
+R3	src="@	Views/Home/Index.cshtml	2
+R3	src="@	Views/Home/Setup.cshtml	1
+R3	src="@	Views/Home/_GarageDisplay.cshtml	1
+R3	src="@	Views/Login/ForgotPassword.cshtml	1
+R3	src="@	Views/Login/Index.cshtml	1
+R3	src="@	Views/Login/OpenIDRegistration.cshtml	1
+R3	src="@	Views/Login/Registration.cshtml	1
+R3	src="@	Views/Login/ResetPassword.cshtml	1
+R3	src="@	Views/Migration/Index.cshtml	1
+R3	src="@	Views/Vehicle/Collision/_CollisionRecords.cshtml	1
+R3	src="@	Views/Vehicle/Equipment/_EquipmentRecords.cshtml	1
+R3	src="@	Views/Vehicle/Gas/_Gas.cshtml	1
+R3	src="@	Views/Vehicle/Index.cshtml	2
+R3	src="@	Views/Vehicle/Inspection/_InspectionRecords.cshtml	1
+R3	src="@	Views/Vehicle/Note/_Notes.cshtml	1
+R3	src="@	Views/Vehicle/Odometer/_OdometerRecords.cshtml	1
+R3	src="@	Views/Vehicle/Plan/_PlanRecords.cshtml	1
+R3	src="@	Views/Vehicle/Reminder/_ReminderRecords.cshtml	1
+R3	src="@	Views/Vehicle/Report/_VehicleHistory.cshtml	2
+R3	src="@	Views/Vehicle/Service/_ServiceRecords.cshtml	1
+R3	src="@	Views/Vehicle/Supply/_SupplyRecords.cshtml	1
+R3	src="@	Views/Vehicle/Tax/_TaxRecords.cshtml	1
+R3	src="@	Views/Vehicle/Upgrade/_UpgradeRecords.cshtml	1
+R3	src="@	Views/Vehicle/_Stickers.cshtml	5
+R4	window.location.href = '/	Views/Home/_Settings.cshtml	2
+R4	window.location.href = '/	Views/Login/OpenIDRegistration.cshtml	1
+R4	window.location.href = '/	Views/Migration/Index.cshtml	1
+R4	window.location.href = '/	wwwroot/js/garage.js	1
+R4	window.location.href = '/	wwwroot/js/login.js	4
+R4	window.location.href = '/	wwwroot/js/settings.js	5
+R4	window.location.href = '/	wwwroot/js/shared.js	1
+R4	window.location.href = '/	wwwroot/js/vehicle.js	1
+R5	window.location.href = `/	wwwroot/js/shared.js	2
+R6	window.open(`/	Views/Vehicle/_BulkDataImporter.cshtml	1
+R7	window.location.href = data;	wwwroot/js/garage.js	1
+R7	window.location.href = data;	wwwroot/js/login.js	1
+R7	window.location.href = data;	wwwroot/js/settings.js	1
+R7	window.location.href = data;	wwwroot/js/shared.js	2
+R8	window.location.href = data.message;	Views/Migration/Index.cshtml	1
+R8	window.location.href = data.message;	wwwroot/js/reports.js	1
+R9	window.location.href = response;	wwwroot/js/settings.js	1
+R10	window.location.href = redirectURL;	wwwroot/js/login.js	1
+KONTROLLE	location.assign	*	0
+KONTROLLE	location.replace	*	0
+KONTROLLE	document.location	*	0
+KONTROLLE	location.href=	*	0
+KONTROLLE	href='/	*	0
+KONTROLLE	src='/	*	0
+KONTROLLE	href="//	*	0
+KONTROLLE	src="//	*	0
+KONTROLLE	fetch(	*	0
+KONTROLLE	url(/	*	0
+KONTROLLE	url('/	*	0
+KONTROLLE	url("/	*	0
+KONTROLLE	.attr('src'	*	0
+KONTROLLE	.attr("src"	*	0
+KONTROLLE	.attr('href'	*	0
+KONTROLLE	.attr("href"	*	0
+KONTROLLE	new WebSocket	*	0
+KONTROLLE	window.open(	*	1
+KONTROLLE	location.href	*	27
+KONTROLLE	withUrl(	*	2
