@@ -1,8 +1,9 @@
-# Wächter-Liste der Ingress-Regeln (nginx.conf, R1-R10) für LubeLogger v1.7.5
+# Wächter-Liste der Ingress-Regeln (nginx.conf, R1-R11) für LubeLogger v1.7.5
 # Jede Zeile: Regel, gesuchter Text (wörtlich), Datei im LubeLogger-Quellcode (hargata/lubelog), erwartete Anzahl.
 # Ändert sich bei einer neuen LubeLogger-Version eine Anzahl oder kommt eine Datei dazu,
 # müssen die Regeln in nginx.conf geprüft werden. Durchsucht: Views/, wwwroot/js/, wwwroot/css/.
 # R2/R3 greifen auf die fertige HTML-Seite; gezählt werden die Quelltext-Formen "/, "~/ (Razor) und "@ (Wert zur Laufzeit).
+# R11 muss in nginx.conf vor R2 stehen; ihre Fundstelle ist in der R2-Anzahl für _Layout.cshtml (15) mitgezählt.
 # KONTROLLE: Muster, die keine Regel abdeckt. Soll-Anzahl je Muster über alle Dateien (meist 0).
 regel	muster	datei	anzahl
 R1	<head>	Views/Shared/_Layout.cshtml	1
@@ -89,6 +90,7 @@ R8	window.location.href = data.message;	Views/Migration/Index.cshtml	1
 R8	window.location.href = data.message;	wwwroot/js/reports.js	1
 R9	window.location.href = response;	wwwroot/js/settings.js	1
 R10	window.location.href = redirectURL;	wwwroot/js/login.js	1
+R11	href="~/css/theme.css"	Views/Shared/_Layout.cshtml	1
 KONTROLLE	location.assign	*	0
 KONTROLLE	location.replace	*	0
 KONTROLLE	document.location	*	0

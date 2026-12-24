@@ -4,7 +4,7 @@ LubeLogger ist ein Fahrzeugbuch für Wartungen, Reparaturen, Tankvorgänge, Kost
 Diese App startet das offizielle LubeLogger-Image unverändert und macht es über die
 Home-Assistant-Seitenleiste erreichbar.
 
-> **Vorabversion 0.2.0:** Die Oberfläche funktioniert über die Seitenleiste, ist aber noch
+> **Vorabversion 0.3.0:** Die Oberfläche funktioniert über die Seitenleiste, ist aber noch
 > nicht vollständig getestet (siehe „Bekannte Grenzen“). Bitte noch keine echten Daten eingeben.
 
 ## Installation
@@ -61,6 +61,12 @@ Im Reiter „Protokoll“ der App müssen nach dem Start diese Zeilen stehen:
 
 Erscheint die Seite ohne Farben und Formatierung oder reagieren Schaltflächen nicht: App neu
 starten und die Seite im Browser neu laden (Strg+F5).
+
+Ein in LubeLogger gewähltes Theme gilt nach dem automatischen Neuladen der Seite. In anderen
+offenen Browsern die Seite einmal neu laden. Die App bringt noch kein eigenes Theme mit.
+
+Ein Theme immer unter einem neuen Dateinamen hochladen oder das alte vorher löschen. Bei gleichem
+Namen behält LubeLogger die alte Datei.
 
 Beim allerersten Start legt LubeLogger seine Ordner an (Zeilen „Created … directory“). Bei
 späteren Starts fehlen diese Zeilen – das ist richtig.

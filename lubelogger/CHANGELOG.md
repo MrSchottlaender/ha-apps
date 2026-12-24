@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.0 – 2026-12-24
+
+- Theme: Ein geändertes Theme erscheint sofort, die Theme-Datei wird nicht mehr zwischengespeichert
+- LubeLogger 1.7.5 (unverändert)
+
 ## 0.2.0 – 2026-12-03
 
 - Ingress: Links, Skripte, Styles, Bilder, Anfragen und Downloads funktionieren über die Seitenleiste

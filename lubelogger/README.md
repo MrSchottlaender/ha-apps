@@ -3,7 +3,7 @@
 Fahrzeugbuch für Home Assistant: Wartungen, Reparaturen, Tankvorgänge, Kosten und Erinnerungen
 für alle Fahrzeuge an einem Ort.
 
-> **Vorabversion 0.2.0:** Die Oberfläche funktioniert über die HA-Seitenleiste, ist aber noch
+> **Vorabversion 0.3.0:** Die Oberfläche funktioniert über die HA-Seitenleiste, ist aber noch
 > nicht vollständig getestet. Bitte noch keine echten Daten eingeben.
 
 ## Besonderheiten
