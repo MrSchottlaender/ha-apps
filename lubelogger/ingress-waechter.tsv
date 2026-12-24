@@ -5,6 +5,7 @@
 # R2/R3 greifen auf die fertige HTML-Seite; gezählt werden die Quelltext-Formen "/, "~/ (Razor) und "@ (Wert zur Laufzeit).
 # R11 muss in nginx.conf vor R2 stehen; ihre Fundstelle ist in der R2-Anzahl für _Layout.cshtml (15) mitgezählt.
 # HELFER: Namen, die oberflaechen-helfer.js braucht. Fehlt einer, schaltet sich nur die betroffene Funktion ab.
+# Ausnahme: /images/{fileName} liegt in Controllers/ und sichert die nginx-Regel "location /images/" (Fotos im Browser behalten).
 # KONTROLLE: Muster, die keine Regel abdeckt. Soll-Anzahl je Muster über alle Dateien (meist 0).
 regel	muster	datei	anzahl
 R1	<head>	Views/Shared/_Layout.cshtml	1
@@ -105,6 +106,14 @@ HELFER	id="inputOdometerIncrement"	wwwroot/js/vehicle.js	1
 HELFER	id="inputSupplyAddQuantity"	wwwroot/js/shared.js	1
 HELFER	id="inputSupplyAddCost"	wwwroot/js/shared.js	1
 HELFER	id="inputOdometerMultiplier"	Views/Vehicle/_VehicleModal.cshtml	1
+HELFER	function uploadThumbnail(	wwwroot/js/shared.js	1
+HELFER	uploadThumbnail(this)	Views/Vehicle/_VehicleModal.cshtml	1
+HELFER	resizeThumbnailEnabled	Views/Shared/_Layout.cshtml	3
+HELFER	resizeThumbnailEnabled	wwwroot/js/shared.js	1
+HELFER	const sloader	wwwroot/js/loader.js	1
+HELFER	function showMobileNav()	wwwroot/js/shared.js	1
+HELFER	css('position', 'fixed')	wwwroot/js/shared.js	1
+HELFER	/images/{fileName}	Controllers/FilesController.cs	1
 KONTROLLE	location.assign	*	0
 KONTROLLE	location.replace	*	0
 KONTROLLE	document.location	*	0

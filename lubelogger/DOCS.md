@@ -4,7 +4,7 @@ LubeLogger ist ein Fahrzeugbuch für Wartungen, Reparaturen, Tankvorgänge, Kost
 Diese App startet das offizielle LubeLogger-Image unverändert und macht es über die
 Home-Assistant-Seitenleiste erreichbar.
 
-> **Vorabversion 0.4.0:** Die Oberfläche funktioniert über die Seitenleiste, ist aber noch
+> **Vorabversion 0.4.1:** Die Oberfläche funktioniert über die Seitenleiste, ist aber noch
 > nicht vollständig getestet (siehe „Bekannte Grenzen“). Bitte noch keine echten Daten eingeben.
 
 ## Installation
@@ -32,6 +32,19 @@ Ein ungültiger Wert (z. B. `de_DE` mit Unterstrich) wird von Home Assistant abg
 - Einstellungen im LubeLogger-„Server Settings Configurator“ haben Vorrang vor den App-Optionen
   (z. B. für das Zahlenformat). Im Zweifel dort nichts ändern.
 
+### Deutsche Oberfläche
+
+LubeLogger bringt nur Englisch mit. Deutsch wird einmal heruntergeladen und dann ausgewählt:
+
+1. In LubeLogger „Settings“ öffnen und oben auf „Admin“ wechseln.
+2. Unter „Manage Languages“ auf „Get Translations“ klicken.
+3. In der Liste Deutsch suchen (Eintrag „Deutsch“, „German“ oder `de_DE`) und auf das
+   Download-Symbol daneben klicken.
+4. In den „Settings“ weiter unten bei „Language“ Deutsch auswählen.
+
+Zum Herunterladen braucht Home Assistant Internet; die Übersetzungen kommen von
+`hargata.github.io`. Bleibt die Liste leer, war diese Adresse nicht erreichbar.
+
 ## Theme
 
 Die App bringt das Theme `ios-dark-blue-v6` mit (dunkle Oberfläche im iOS-Stil). Es ist nicht
@@ -53,7 +66,7 @@ vorausgewählt. So wird es eingeschaltet: in LubeLogger unter Einstellungen den 
 
 ## Anpassungen der Oberfläche
 
-Die App ändert zwei Kleinigkeiten im Browser. LubeLogger selbst bleibt unverändert.
+Die App ändert einige Kleinigkeiten im Browser. LubeLogger selbst bleibt unverändert.
 
 - **Kopfzeile der Fahrzeugseite:** Der Pfeil links führt zur Garage. Ein Klick auf Bild oder Name
   öffnet das Dashboard des Fahrzeugs. „Bearbeiten“ steht am Handy im Menü, am PC und Tablet am
@@ -62,6 +75,16 @@ Die App ändert zwei Kleinigkeiten im Browser. LubeLogger selbst bleibt unverän
   Punkt in Dezimalfeldern zum Komma: `33.07` wird zu `33,07`. LubeLogger würde daraus sonst ohne
   Warnung 3307 machen. Ausgenommen ist das Feld zum Erhöhen des Kilometerstands, denn dort werden
   ganze Zahlen eingetragen.
+- **Handy-Menü:** Der Seiteninhalt behält beim Öffnen des Menüs seine Breite.
+- **Fahrzeugfoto:** JPEG-Fotos werden vor dem Hochladen auf höchstens 1280 Pixel (längste Seite)
+  verkleinert. Kameradaten und Aufnahmeort entfallen dabei. Kleinere Fotos und PNG-Dateien bleiben
+  unverändert. Ist in LubeLogger „Resize Vehicle Thumbnails“ eingeschaltet, gilt stattdessen diese
+  Einstellung.
+- **Fotos im Browser:** Der Browser behält Fahrzeugfotos 7 Tage, damit sie nicht bei jedem
+  Seitenaufruf neu geladen werden. Ein neu hochgeladenes Foto erscheint trotzdem sofort.
+
+Fotos, die vor Version 0.4.1 hochgeladen wurden, bleiben groß. Zum Verkleinern das Fahrzeug
+bearbeiten und das Foto einmal neu hochladen.
 
 ## Daten und Backup
 
@@ -74,7 +97,6 @@ Die App ändert zwei Kleinigkeiten im Browser. LubeLogger selbst bleibt unverän
 
 - Nur Architektur amd64.
 - Kein Zugriff über einen eigenen Port oder von außerhalb von Home Assistant.
-- Die Oberfläche ist vorerst Englisch.
 - Live-Aktualisierung zwischen mehreren offenen Browsern (WebSocket) ist ausgeschaltet.
 - Tausenderpunkte in Dezimalfeldern weglassen: `1.234` wird zu `1,234`. Mit Nachkommastellen
   stimmt es (`1.234,56` wird zu `1234,56`).

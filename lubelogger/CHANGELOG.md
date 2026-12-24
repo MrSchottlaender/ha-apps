@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.1 – 2026-12-24
+
+- Fahrzeugfoto: JPEG-Fotos werden vor dem Hochladen auf höchstens 1280 Pixel verkleinert
+- Fahrzeugfoto: Der Browser behält Fotos 7 Tage und lädt sie nicht mehr bei jedem Seitenaufruf neu
+- Hinweis: Schon hochgeladene Fotos bleiben groß; einmal neu hochladen (Fahrzeug bearbeiten)
+- Handy-Menü: Der Seiteninhalt schrumpft beim Öffnen nicht mehr zusammen
+- LubeLogger 1.7.5 (unverändert)
+
 ## 0.4.0 – 2026-12-24
 
 - Theme `ios-dark-blue-v6` wird mitgeliefert und steht ohne Hochladen zur Auswahl

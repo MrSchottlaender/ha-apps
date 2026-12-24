@@ -3,7 +3,7 @@
 Fahrzeugbuch für Home Assistant: Wartungen, Reparaturen, Tankvorgänge, Kosten und Erinnerungen
 für alle Fahrzeuge an einem Ort.
 
-> **Vorabversion 0.4.0:** Die Oberfläche funktioniert über die HA-Seitenleiste, ist aber noch
+> **Vorabversion 0.4.1:** Die Oberfläche funktioniert über die HA-Seitenleiste, ist aber noch
 > nicht vollständig getestet. Bitte noch keine echten Daten eingeben.
 
 ## Besonderheiten
@@ -13,7 +13,7 @@ für alle Fahrzeuge an einem Ort.
   Alle HA-Nutzer mit Zugriff teilen sich eine gemeinsame Garage.
 - Bringt ein dunkles Theme im iOS-Stil mit (wählbar, nicht vorausgewählt).
 - Kleine Anpassungen: Pfeil zur Garage auf der Fahrzeugseite, Punkt wird in Dezimalfeldern zum
-  Komma.
+  Komma, große Fahrzeugfotos werden vor dem Hochladen verkleinert, ruhigeres Handy-Menü.
 - Nur für die Architektur amd64.
 
 ## Herkunft

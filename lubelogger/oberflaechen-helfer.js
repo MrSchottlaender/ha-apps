@@ -1,8 +1,10 @@
 /*
  * Oberflächen-Helfer der LubeLogger-App.
- * Ergänzt zwei Kleinigkeiten in der Oberfläche, ohne LubeLogger zu verändern:
+ * Ergänzt einige Kleinigkeiten in der Oberfläche, ohne LubeLogger zu verändern:
  *   1. Fahrzeug-Kopfzeile: Pfeil zur Garage, Bild und Name führen zum Dashboard
  *   2. Punkt als Komma in Dezimalfeldern
+ *   3. Handy-Menü: Inhalt behält beim Öffnen seine Breite
+ *   4. Fahrzeugfoto: vor dem Hochladen verkleinern
  * Für die Pfade unter Ingress ist ingress-helfer.js zuständig.
  * Die benötigten LubeLogger-Namen stehen in ingress-waechter.tsv (Zeilen HELFER).
  * Fehlt einer davon, schaltet sich nur die betroffene Funktion ab.
@@ -51,8 +53,73 @@
         leiste.classList.add('app-nav');
     }
 
+    // Handy-Menü: LubeLogger setzt body beim Öffnen auf position:fixed, ohne Breite.
+    // Der Inhalt schrumpft dann sichtbar zusammen. Mit fester Breite bleibt er stehen.
+    function menueOhneSchrumpfen() {
+        document.body.style.width = '100%';
+    }
+
+    // LubeLoggers Ladeanzeige. "sloader" ist dort mit const angelegt, steht also nicht in window.
+    function ladeanzeige(an) {
+        if (typeof sloader === 'undefined') { return; }
+        if (an) { sloader.show(); } else { sloader.hide(); }
+    }
+
+    // Fahrzeugfoto vor dem Hochladen verkleinern (längste Seite höchstens 1280 px).
+    // Klappt etwas nicht, wird das Original wie bisher hochgeladen.
+    function fotoVerkleinern() {
+        var original = window.uploadThumbnail;
+        if (typeof original !== 'function') { return; }
+        var MAX = 1280;
+        window.uploadThumbnail = function (eingabe) {
+            var datei = eingabe && eingabe.files && eingabe.files[0];
+            // Auswahl abgebrochen: LubeLogger würde ohne Datei einen Skriptfehler auslösen
+            if (!datei) { return; }
+            // LubeLoggers eigene Verkleinerung hat Vorrang, PNG bleibt wegen Transparenz unverändert
+            if (datei.type !== 'image/jpeg'
+                || (typeof window.getGlobalConfig === 'function' && window.getGlobalConfig().resizeThumbnailEnabled)) {
+                return original.call(this, eingabe);
+            }
+            var adresse = URL.createObjectURL(datei);
+            var bild = new Image();
+            var fertig = false;
+            function hochladen(neu) {
+                if (fertig) { return; }
+                fertig = true;
+                URL.revokeObjectURL(adresse);
+                ladeanzeige(false);
+                original({ files: [neu || datei] });
+            }
+            bild.onerror = function () { hochladen(null); };
+            bild.onload = function () {
+                try {
+                    var faktor = MAX / Math.max(bild.naturalWidth, bild.naturalHeight);
+                    if (faktor >= 1) { hochladen(null); return; }
+                    var flaeche = document.createElement('canvas');
+                    flaeche.width = Math.round(bild.naturalWidth * faktor);
+                    flaeche.height = Math.round(bild.naturalHeight * faktor);
+                    var stift = flaeche.getContext('2d');
+                    stift.imageSmoothingQuality = 'high';
+                    stift.drawImage(bild, 0, 0, flaeche.width, flaeche.height);
+                    flaeche.toBlob(function (blob) {
+                        var neu = null;
+                        try {
+                            if (blob) { neu = new File([blob], datei.name, { type: 'image/jpeg' }); }
+                        } catch (fehler) { /* dann das Original */ }
+                        hochladen(neu);
+                    }, 'image/jpeg', 0.85);
+                } catch (fehler) { hochladen(null); }
+            };
+            // Seite sperren: Speichern vor dem Ende würde das neue Foto verlieren
+            ladeanzeige(true);
+            bild.src = adresse;
+        };
+    }
+
     document.addEventListener('DOMContentLoaded', function () {
         try { kopfzeile(); } catch (fehler) { console.warn('Oberflächen-Helfer: Kopfzeile', fehler); }
+        try { menueOhneSchrumpfen(); } catch (fehler) { console.warn('Oberflächen-Helfer: Handy-Menü', fehler); }
+        try { fotoVerkleinern(); } catch (fehler) { console.warn('Oberflächen-Helfer: Fahrzeugfoto', fehler); }
     });
 
     // Punkt als Komma übernehmen, wenn LubeLogger mit Komma rechnet.
