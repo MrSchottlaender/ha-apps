@@ -11,6 +11,7 @@ für alle Fahrzeuge an einem Ort.
 - Nur über die HA-Seitenleiste erreichbar (Ingress), kein eigener Port.
 - Die Anmeldung von LubeLogger bleibt aus: Home Assistant entscheidet, wer Zugriff hat.
   Alle HA-Nutzer mit Zugriff teilen sich eine gemeinsame Garage.
+- Bringt ein dunkles Theme im iOS-Stil mit (wählbar, nicht vorausgewählt).
 - Nur für die Architektur amd64.
 
 ## Herkunft
@@ -26,4 +27,8 @@ Ausführliche Anleitung: Reiter „Dokumentation“ der App bzw. [DOCS.md](DOCS.
 
 - LubeLogger sowie das übernommene Icon und Logo: MIT-Lizenz, © Hargata Softworks –
   vollständiger Text in [LICENSE-LubeLogger](LICENSE-LubeLogger).
+- Mitgeliefertes Theme: Farbwerte aus
+  [lovelace-ios-themes](https://github.com/basnijholt/lovelace-ios-themes), MIT-Lizenz,
+  © 2019 Bas Nijholt – vollständiger Text in
+  [LICENSE-lovelace-ios-themes](LICENSE-lovelace-ios-themes).
 - Die Dateien dieser App (Konfiguration, Startskript, Doku): MIT-Lizenz, siehe [LICENSE](../LICENSE).

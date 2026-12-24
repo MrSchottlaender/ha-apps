@@ -32,6 +32,25 @@ Ein ungültiger Wert (z. B. `de_DE` mit Unterstrich) wird von Home Assistant abg
 - Einstellungen im LubeLogger-„Server Settings Configurator“ haben Vorrang vor den App-Optionen
   (z. B. für das Zahlenformat). Im Zweifel dort nichts ändern.
 
+## Theme
+
+Die App bringt das Theme `ios-dark-blue-v6` mit (dunkle Oberfläche im iOS-Stil). Es ist nicht
+vorausgewählt. So wird es eingeschaltet: in LubeLogger unter Einstellungen den „Color Mode“ auf
+„Dark“ stellen und bei „Theme“ `ios-dark-blue-v6` wählen.
+
+- **Selbst hochgeladenes Theme mit demselben Namen:** Die App überschreibt es nie. Damit die
+  mitgelieferte Datei benutzt wird, die hochgeladene vor dem Update in LubeLogger löschen
+  (Papierkorb neben der Theme-Auswahl) und das Theme nach dem Update neu auswählen. LubeLogger
+  setzt die Auswahl beim Löschen auf „Default“ zurück.
+- **Neue Version des Themes:** Sie erscheint nach einem App-Update als zusätzlicher Eintrag. Die
+  bisherige Version und die Auswahl bleiben unverändert; die alte kann danach gelöscht werden.
+- **Löschen:** Wird die aktuelle mitgelieferte Version gelöscht, legt die App sie beim nächsten
+  Start wieder an. Die Auswahl bleibt dabei auf „Default“.
+- **Hintergrundbild:** Der Browser lädt es direkt von `cdn.jsdelivr.net`. Der Anbieter erfährt
+  dabei die Internetadresse des Geräts. Ohne Internet erscheint stattdessen ein Farbverlauf.
+- Das Theme blendet auf der Fahrzeugübersicht den Bereich „Benutzer“ aus, weil er ohne
+  LubeLogger-Anmeldung keine Funktion hat.
+
 ## Daten und Backup
 
 - Alle LubeLogger-Daten (Datenbank, Bilder, Dokumente, Einstellungen, Übersetzungen, Themes)
@@ -63,7 +82,7 @@ Erscheint die Seite ohne Farben und Formatierung oder reagieren Schaltflächen n
 starten und die Seite im Browser neu laden (Strg+F5).
 
 Ein in LubeLogger gewähltes Theme gilt nach dem automatischen Neuladen der Seite. In anderen
-offenen Browsern die Seite einmal neu laden. Die App bringt noch kein eigenes Theme mit.
+offenen Browsern die Seite einmal neu laden.
 
 Ein Theme immer unter einem neuen Dateinamen hochladen oder das alte vorher löschen. Bei gleichem
 Namen behält LubeLogger die alte Datei.
@@ -77,6 +96,7 @@ Häufige Meldungen:
 |---|---|
 | `… ist ein nicht leerer Ordner. Nichts gelöscht – App wird gestoppt.` | Die App wollte einen Datenordner verbinden, dort lagen aber schon Dateien. Es wurde nichts gelöscht. Bitte ein Problem im Repo melden. |
 | `Ein Prozess hat sich beendet (Code …) – App wird gestoppt.` | LubeLogger oder nginx ist abgestürzt. Die Zeilen davor im Protokoll zeigen den Grund. |
+| `Theme … ist schon vorhanden und weicht ab – bleibt unverändert.` | Es gibt schon ein Theme mit diesem Namen, z. B. ein selbst hochgeladenes. Die App lässt es in Ruhe. Was zu tun ist, steht im Abschnitt „Theme“. |
 | `… options.json fehlt` | Die App-Optionen konnten nicht gelesen werden. App neu starten. |
 | `Storing keys in a directory '/root/.aspnet/DataProtection-Keys' that may not be persisted outside of the container …` | Harmlos. Allgemeiner Hinweis von ASP.NET Core. Die App leitet diesen Ordner in ihren Datenordner um; die Schlüssel bleiben bei Neustart und Update erhalten und sind im Backup. |
 | `Created translations directory` erscheint beim ersten Start zweimal | Harmlos. Schreibfehler in LubeLogger: Beim Anlegen des Ordners `temp` wird der falsche Name ausgegeben. Alle Ordner werden richtig angelegt. |

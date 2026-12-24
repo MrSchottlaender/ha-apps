@@ -1,5 +1,9 @@
 # Changelog
 
+## Unveröffentlicht
+
+- Theme `ios-dark-blue-v6` wird mitgeliefert und steht ohne Hochladen zur Auswahl
+
 ## 0.3.0 – 2026-12-24
 
 - Theme: Ein geändertes Theme erscheint sofort, die Theme-Datei wird nicht mehr zwischengespeichert

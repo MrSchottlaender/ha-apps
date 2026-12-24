@@ -53,6 +53,27 @@ mkdir -p /data/lubelogger /data/dataprotection-keys
 verbinde /App/data /data/lubelogger
 verbinde /root/.aspnet/DataProtection-Keys /data/dataprotection-keys
 
+# Mitgelieferte Themes anbieten. Vorhandene Dateien und die Auswahl bleiben unverändert.
+themes_bereitstellen() {
+    local ziel=/data/lubelogger/themes
+    local zwischen=/data/lubelogger-theme.tmp
+    local quelle name
+    mkdir -p "$ziel" || return 1
+    for quelle in /usr/share/lubelogger-app/themes/*.css; do
+        [ -f "$quelle" ] || continue
+        name=$(basename "$quelle")
+        if [ -e "$ziel/$name" ]; then
+            cmp -s "$quelle" "$ziel/$name" \
+                || log "Theme $name ist schon vorhanden und weicht ab – bleibt unverändert."
+            continue
+        fi
+        # Erst vollständig kopieren, dann umbenennen: nie eine halbe Datei
+        cp "$quelle" "$zwischen" && mv "$zwischen" "$ziel/$name" || return 1
+        log "Theme $name bereitgestellt."
+    done
+}
+themes_bereitstellen || log "WARNUNG: Theme konnte nicht bereitgestellt werden. LubeLogger startet trotzdem."
+
 # LubeLogger nur lokal erreichbar; der Zugriff läuft ausschließlich über nginx
 export ASPNETCORE_URLS=http://127.0.0.1:8080
 export LUBELOGGER_LOCALE_OVERRIDE="$LOCALE"
