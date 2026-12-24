@@ -11,6 +11,8 @@ COPY nginx.conf /etc/nginx/nginx.conf
 COPY run.sh /run.sh
 # Browser-Helfer für Ingress-Pfade (nginx liefert ihn unter /__ha-ingress/helfer.js aus)
 COPY ingress-helfer.js /usr/share/lubelogger-app/ingress-helfer.js
+# Oberflächen-Helfer (Kopfzeile, Dezimalkomma), Adresse /__ha-ingress/oberflaeche.js
+COPY oberflaechen-helfer.js /usr/share/lubelogger-app/oberflaechen-helfer.js
 # Mitgeliefertes Theme; run.sh legt es beim Start in den Datenordner
 COPY themes/ /usr/share/lubelogger-app/themes/
 COPY LICENSE-lovelace-ios-themes /usr/share/lubelogger-app/

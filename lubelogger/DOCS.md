@@ -4,7 +4,7 @@ LubeLogger ist ein Fahrzeugbuch für Wartungen, Reparaturen, Tankvorgänge, Kost
 Diese App startet das offizielle LubeLogger-Image unverändert und macht es über die
 Home-Assistant-Seitenleiste erreichbar.
 
-> **Vorabversion 0.3.0:** Die Oberfläche funktioniert über die Seitenleiste, ist aber noch
+> **Vorabversion 0.4.0:** Die Oberfläche funktioniert über die Seitenleiste, ist aber noch
 > nicht vollständig getestet (siehe „Bekannte Grenzen“). Bitte noch keine echten Daten eingeben.
 
 ## Installation
@@ -51,6 +51,18 @@ vorausgewählt. So wird es eingeschaltet: in LubeLogger unter Einstellungen den 
 - Das Theme blendet auf der Fahrzeugübersicht den Bereich „Benutzer“ aus, weil er ohne
   LubeLogger-Anmeldung keine Funktion hat.
 
+## Anpassungen der Oberfläche
+
+Die App ändert zwei Kleinigkeiten im Browser. LubeLogger selbst bleibt unverändert.
+
+- **Kopfzeile der Fahrzeugseite:** Der Pfeil links führt zur Garage. Ein Klick auf Bild oder Name
+  öffnet das Dashboard des Fahrzeugs. „Bearbeiten“ steht am Handy im Menü, am PC und Tablet am
+  Stift neben dem Namen.
+- **Punkt als Komma:** Verwendet das Zahlenformat ein Komma (z. B. `de-DE`), wird ein getippter
+  Punkt in Dezimalfeldern zum Komma: `33.07` wird zu `33,07`. LubeLogger würde daraus sonst ohne
+  Warnung 3307 machen. Ausgenommen ist das Feld zum Erhöhen des Kilometerstands, denn dort werden
+  ganze Zahlen eingetragen.
+
 ## Daten und Backup
 
 - Alle LubeLogger-Daten (Datenbank, Bilder, Dokumente, Einstellungen, Übersetzungen, Themes)
@@ -64,6 +76,8 @@ vorausgewählt. So wird es eingeschaltet: in LubeLogger unter Einstellungen den 
 - Kein Zugriff über einen eigenen Port oder von außerhalb von Home Assistant.
 - Die Oberfläche ist vorerst Englisch.
 - Live-Aktualisierung zwischen mehreren offenen Browsern (WebSocket) ist ausgeschaltet.
+- Tausenderpunkte in Dezimalfeldern weglassen: `1.234` wird zu `1,234`. Mit Nachkommastellen
+  stimmt es (`1.234,56` wird zu `1234,56`).
 - Hochgeladene Dateien dürfen höchstens 100 MB groß sein.
 - „Copy Link Address“ bei Anhängen und das Kopieren eines Pfads auf der API-Seite liefern nur
   den Pfad (z. B. `/documents/…`) ohne die Home-Assistant-Adresse.

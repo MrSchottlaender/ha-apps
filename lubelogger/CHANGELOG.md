@@ -1,8 +1,12 @@
 # Changelog
 
-## Unveröffentlicht
+## 0.4.0 – 2026-12-24
 
 - Theme `ios-dark-blue-v6` wird mitgeliefert und steht ohne Hochladen zur Auswahl
+- Hinweis: Ein selbst hochgeladenes `ios-dark-blue-v6` vor dem Update löschen, danach das Theme neu auswählen
+- Fahrzeugseite: neuer Pfeil führt zur Garage, Bild und Name führen zum Dashboard
+- Dezimalfelder: Ein getippter Punkt wird zum Komma, wenn das Zahlenformat ein Komma verwendet
+- LubeLogger 1.7.5 (unverändert)
 
 ## 0.3.0 – 2026-12-24
 
