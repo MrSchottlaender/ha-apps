@@ -2,6 +2,7 @@
 
 ## Unveröffentlicht
 
+- Nahezu vollständige deutsche Übersetzung `Deutsch-komplett` wird mitgeliefert und steht zur Auswahl
 - QR-Symbol in den Dialogen ausgeblendet: Der Code führte zu einer Seite, die sich nicht öffnen lässt
 
 ## 0.4.1 – 2026-12-24

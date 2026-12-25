@@ -15,7 +15,9 @@ COPY ingress-helfer.js /usr/share/lubelogger-app/ingress-helfer.js
 COPY oberflaechen-helfer.js /usr/share/lubelogger-app/oberflaechen-helfer.js
 # Mitgeliefertes Theme; run.sh legt es beim Start in den Datenordner
 COPY themes/ /usr/share/lubelogger-app/themes/
-COPY LICENSE-lovelace-ios-themes /usr/share/lubelogger-app/
+# Mitgelieferte deutsche Übersetzung; run.sh legt sie beim Start in den Datenordner
+COPY uebersetzungen/ /usr/share/lubelogger-app/uebersetzungen/
+COPY LICENSE-lovelace-ios-themes LICENSE-lubelog_translations /usr/share/lubelogger-app/
 
 # Windows-Zeilenenden entfernen, Skript ausführbar machen, nginx-Konfiguration prüfen
 RUN sed -i 's/\r$//' /run.sh \

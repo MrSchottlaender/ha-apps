@@ -74,6 +74,31 @@ themes_bereitstellen() {
 }
 themes_bereitstellen || log "WARNUNG: Theme konnte nicht bereitgestellt werden. LubeLogger startet trotzdem."
 
+# Mitgelieferte Übersetzungen anbieten. Eine vorhandene Datei wird nur ersetzt, wenn sie
+# unverändert aus einer früheren Fassung der App stammt. Die Sprachauswahl bleibt, wie sie ist.
+uebersetzungen_bereitstellen() {
+    local ordner=/usr/share/lubelogger-app/uebersetzungen
+    local ziel=/data/lubelogger/translations
+    local zwischen=/data/lubelogger-uebersetzung.tmp
+    local quelle name summe
+    mkdir -p "$ziel" || return 1
+    for quelle in "$ordner"/*.json; do
+        [ -f "$quelle" ] || continue
+        name=$(basename "$quelle")
+        if [ -e "$ziel/$name" ]; then
+            cmp -s "$quelle" "$ziel/$name" && continue
+            summe=$(sha256sum < "$ziel/$name" | cut -d ' ' -f 1)
+            if [ -z "$summe" ] || ! grep -q "^$summe  $name\$" "$ordner/frueher.sha256"; then
+                log "Übersetzung $name ist schon vorhanden und weicht ab – bleibt unverändert."
+                continue
+            fi
+        fi
+        cp "$quelle" "$zwischen" && mv "$zwischen" "$ziel/$name" || return 1
+        log "Übersetzung $name bereitgestellt."
+    done
+}
+uebersetzungen_bereitstellen || log "WARNUNG: Übersetzung konnte nicht bereitgestellt werden. LubeLogger startet trotzdem."
+
 # LubeLogger nur lokal erreichbar; der Zugriff läuft ausschließlich über nginx
 export ASPNETCORE_URLS=http://127.0.0.1:8080
 export LUBELOGGER_LOCALE_OVERRIDE="$LOCALE"

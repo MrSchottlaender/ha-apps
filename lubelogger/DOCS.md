@@ -34,16 +34,15 @@ Ein ungültiger Wert (z. B. `de_DE` mit Unterstrich) wird von Home Assistant abg
 
 ### Deutsche Oberfläche
 
-LubeLogger bringt nur Englisch mit. Deutsch wird einmal heruntergeladen und dann ausgewählt:
+Die App bringt eine nahezu vollständige deutsche Übersetzung mit. Sie ist nicht vorausgewählt:
+In LubeLogger „Settings“ öffnen und bei „Language“ den Eintrag „deutsch (KOMPLETT)“ auswählen
+(Datei `Deutsch-komplett`, die Schreibweise hängt vom Zahlenformat ab).
 
-1. In LubeLogger „Settings“ öffnen und oben auf „Admin“ wechseln.
-2. Unter „Manage Languages“ auf „Get Translations“ klicken.
-3. In der Liste Deutsch suchen (Eintrag „Deutsch“, „German“ oder `de_DE`) und auf das
-   Download-Symbol daneben klicken.
-4. In den „Settings“ weiter unten bei „Language“ Deutsch auswählen.
-
-Zum Herunterladen braucht Home Assistant Internet; die Übersetzungen kommen von
-`hargata.github.io`. Bleibt die Liste leer, war diese Adresse nicht erreichbar.
+- **Eigene Änderungen bleiben:** Eine vorhandene Datei mit demselben Namen überschreibt die App
+  nur, wenn sie unverändert aus einer früheren Fassung der App stammt.
+- **Löschen:** Eine gelöschte Übersetzung legt die App beim nächsten Start wieder an.
+- Andere Sprachen lassen sich weiter in LubeLogger herunterladen: „Settings“ → „Admin“ →
+  „Manage Languages“ → „Get Translations“. Dafür braucht Home Assistant Internet.
 
 ## Theme
 
@@ -133,6 +132,7 @@ Häufige Meldungen:
 | `… ist ein nicht leerer Ordner. Nichts gelöscht – App wird gestoppt.` | Die App wollte einen Datenordner verbinden, dort lagen aber schon Dateien. Es wurde nichts gelöscht. Bitte ein Problem im Repo melden. |
 | `Ein Prozess hat sich beendet (Code …) – App wird gestoppt.` | LubeLogger oder nginx ist abgestürzt. Die Zeilen davor im Protokoll zeigen den Grund. |
 | `Theme … ist schon vorhanden und weicht ab – bleibt unverändert.` | Es gibt schon ein Theme mit diesem Namen, z. B. ein selbst hochgeladenes. Die App lässt es in Ruhe. Was zu tun ist, steht im Abschnitt „Theme“. |
+| `Übersetzung … ist schon vorhanden und weicht ab – bleibt unverändert.` | Es gibt schon eine geänderte Übersetzung mit diesem Namen. Die App lässt sie in Ruhe. Für die mitgelieferte Fassung die vorhandene löschen und die App neu starten. |
 | `… options.json fehlt` | Die App-Optionen konnten nicht gelesen werden. App neu starten. |
 | `Storing keys in a directory '/root/.aspnet/DataProtection-Keys' that may not be persisted outside of the container …` | Harmlos. Allgemeiner Hinweis von ASP.NET Core. Die App leitet diesen Ordner in ihren Datenordner um; die Schlüssel bleiben bei Neustart und Update erhalten und sind im Backup. |
-| `Created translations directory` erscheint beim ersten Start zweimal | Harmlos. Schreibfehler in LubeLogger: Beim Anlegen des Ordners `temp` wird der falsche Name ausgegeben. Alle Ordner werden richtig angelegt. |
+| `Created translations directory` beim ersten Start | Harmlos. Schreibfehler in LubeLogger: Gemeint ist der Ordner `temp`. Alle Ordner werden richtig angelegt. |
