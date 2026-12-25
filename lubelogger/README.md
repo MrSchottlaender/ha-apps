@@ -3,7 +3,7 @@
 Fahrzeugbuch für Home Assistant: Wartungen, Reparaturen, Tankvorgänge, Kosten und Erinnerungen
 für alle Fahrzeuge an einem Ort.
 
-> **Vorabversion 0.4.1:** Die Oberfläche funktioniert über die HA-Seitenleiste, ist aber noch
+> **Vorabversion 0.5.0:** Die Oberfläche funktioniert über die HA-Seitenleiste, ist aber noch
 > nicht vollständig getestet. Bitte noch keine echten Daten eingeben.
 
 ## Besonderheiten
@@ -11,6 +11,8 @@ für alle Fahrzeuge an einem Ort.
 - Nur über die HA-Seitenleiste erreichbar (Ingress), kein eigener Port.
 - Die Anmeldung von LubeLogger bleibt aus: Home Assistant entscheidet, wer Zugriff hat.
   Alle HA-Nutzer mit Zugriff teilen sich eine gemeinsame Garage.
+- Meldet jedes Fahrzeug per MQTT als Gerät mit Sensoren an Home Assistant (Kilometerstand, Kosten,
+  Verbrauch, nächste Erinnerung), nur lesend und abschaltbar.
 - Bringt ein dunkles Theme im iOS-Stil und eine nahezu vollständige deutsche Übersetzung mit (beide
   wählbar, nicht vorausgewählt).
 - Kleine Anpassungen: Pfeil zur Garage auf der Fahrzeugseite, Punkt wird in Dezimalfeldern zum
@@ -21,8 +23,9 @@ für alle Fahrzeuge an einem Ort.
 
 Inoffizielle App. Sie nutzt unverändert das offizielle Image `ghcr.io/hargata/lubelogger:v1.7.5`
 des Projekts [LubeLogger](https://github.com/hargata/lubelog) und ergänzt nur einen kleinen
-Proxy (nginx), ein Startskript, ein Theme, eine Übersetzung und zwei kleine Browser-Helfer: einen, damit die Seiten
-über die HA-Seitenleiste richtig laden, und einen für die Anpassungen der Oberfläche.
+Proxy (nginx), ein Startskript, ein Programm für die Sensoren (MQTT), ein Theme, eine Übersetzung
+und zwei kleine Browser-Helfer: einen, damit die Seiten über die HA-Seitenleiste richtig laden, und
+einen für die Anpassungen der Oberfläche.
 
 Ausführliche Anleitung: Reiter „Dokumentation“ der App bzw. [DOCS.md](DOCS.md).
 

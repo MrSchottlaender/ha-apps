@@ -1,5 +1,5 @@
 name: LubeLogger
-version: 0.4.1
+version: 0.5.0
 slug: lubelogger
 description: Fahrzeugbuch für Wartung, Tanken und Kosten – in der HA-Seitenleiste
 url: https://github.com/hargata/lubelog
@@ -13,7 +13,12 @@ panel_icon: mdi:car-wrench
 panel_title: Fahrzeuge
 panel_admin: false
 backup: cold
+services:
+  - mqtt:want
 options:
   locale: de-DE
+  mqtt: true
 schema:
   locale: match(^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$)
+  mqtt: bool
+  currency: match(^[A-Z]{3}$)?

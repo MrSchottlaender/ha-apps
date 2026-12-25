@@ -6,6 +6,7 @@
 # R11 muss in nginx.conf vor R2 stehen; ihre Fundstelle ist in der R2-Anzahl für _Layout.cshtml (15) mitgezählt.
 # HELFER: Namen, die oberflaechen-helfer.js braucht. Fehlt einer, schaltet sich nur die betroffene Funktion ab.
 # Ausnahme: /images/{fileName} liegt in Controllers/ und sichert die nginx-Regel "location /images/" (Fotos im Browser behalten).
+# MQTT: Adressen, Namen und Rechenwege, von denen mqtt-sensoren.py abhängt. Ändert sich eine Anzahl, das Programm prüfen.
 # KONTROLLE: Muster, die keine Regel abdeckt. Soll-Anzahl je Muster über alle Dateien (meist 0).
 regel	muster	datei	anzahl
 R1	<head>	Views/Shared/_Layout.cshtml	1
@@ -129,6 +130,32 @@ HELFER	createQR(	Views/Vehicle/Upgrade/_UpgradeRecordModal.cshtml	2
 HELFER	function createQR(	wwwroot/js/shared.js	1
 HELFER	<a class="ms-1 link-body-emphasis" onclick="	*	13
 HELFER	/images/{fileName}	Controllers/FilesController.cs	1
+MQTT	[Route("/api/vehicle/info")]	Controllers/APIController.cs	1
+MQTT	[Route("/api/info")]	Controllers/APIController.cs	1
+MQTT	[Route("/api/vehicle/gasrecords")]	Controllers/API/GasController.cs	1
+MQTT	[Route("/api/vehicle/reminders")]	Controllers/API/ReminderController.cs	1
+MQTT	ContainsKey("culture-invariant")	Controllers/APIController.cs	4
+MQTT	ContainsKey("culture-invariant")	Controllers/API/GasController.cs	2
+MQTT	ContainsKey("culture-invariant")	Controllers/API/ReminderController.cs	2
+MQTT	LastReportedOdometer	Models/API/VehicleInfo.cs	1
+MQTT	ServiceRecordCost	Models/API/VehicleInfo.cs	1
+MQTT	RepairRecordCost	Models/API/VehicleInfo.cs	1
+MQTT	UpgradeRecordCost	Models/API/VehicleInfo.cs	1
+MQTT	GasRecordCost	Models/API/VehicleInfo.cs	1
+MQTT	TaxRecordCost	Models/API/VehicleInfo.cs	1
+MQTT	PastDueReminderCount	Models/API/VehicleInfo.cs	1
+MQTT	VeryUrgentReminderCount	Models/API/VehicleInfo.cs	1
+MQTT	 UrgentReminderCount	Models/API/VehicleInfo.cs	1
+MQTT	string FuelEconomy	Models/Shared/ImportModel.cs	1
+MQTT	string FuelConsumed	Models/Shared/ImportModel.cs	2
+MQTT	string IsFillToFull	Models/Shared/ImportModel.cs	2
+MQTT	string MissedFuelUp	Models/Shared/ImportModel.cs	2
+MQTT	string DueDistance	Models/Shared/ImportModel.cs	1
+MQTT	string UserMetric	Models/Shared/ImportModel.cs	1
+MQTT	return MilesPerGallon > 0 || (!IsFillToFull && !MissedFuelUp) || (Mileage == default && !MissedFuelUp);	Models/GasRecord/GasRecordViewModel.cs	1
+MQTT	averageGasMileage.ToString("F")	Helper/GasHelper.cs	1
+MQTT	data/config/userConfig.json	Helper/StaticHelper.cs	1
+MQTT	nameof(UserConfig.UseMPG)), true)	Helper/ConfigHelper.cs	1
 KONTROLLE	location.assign	*	0
 KONTROLLE	location.replace	*	0
 KONTROLLE	document.location	*	0

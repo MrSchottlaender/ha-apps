@@ -4,7 +4,7 @@ LubeLogger ist ein Fahrzeugbuch für Wartungen, Reparaturen, Tankvorgänge, Kost
 Diese App startet das offizielle LubeLogger-Image unverändert und macht es über die
 Home-Assistant-Seitenleiste erreichbar.
 
-> **Vorabversion 0.4.1:** Die Oberfläche funktioniert über die Seitenleiste, ist aber noch
+> **Vorabversion 0.5.0:** Die Oberfläche funktioniert über die Seitenleiste, ist aber noch
 > nicht vollständig getestet (siehe „Bekannte Grenzen“). Bitte noch keine echten Daten eingeben.
 
 ## Installation
@@ -20,6 +20,8 @@ Home-Assistant-Seitenleiste erreichbar.
 | Option | Standard | Bedeutung |
 |---|---|---|
 | `locale` | `de-DE` | Zahlen-, Datums- und Währungsformat (z. B. `de-DE`, `de-AT`, `en-US`). Ändert **nicht** die Sprache der Oberfläche. |
+| `mqtt` | an | Meldet die Fahrzeuge als Geräte mit Sensoren an Home Assistant, siehe „Sensoren in Home Assistant“. |
+| `currency` | leer | Währung der Kosten-Sensoren als Kürzel mit drei Großbuchstaben (z. B. `EUR`, `CHF`). Nur nötig, wenn die App sie nicht selbst erkennt. Zu finden unter „Nicht verwendete optionale Konfigurationsoptionen anzeigen“. |
 
 Ein ungültiger Wert (z. B. `de_DE` mit Unterstrich) wird von Home Assistant abgelehnt.
 
@@ -43,6 +45,43 @@ In LubeLogger „Settings“ öffnen und bei „Language“ den Eintrag „deuts
 - **Löschen:** Eine gelöschte Übersetzung legt die App beim nächsten Start wieder an.
 - Andere Sprachen lassen sich weiter in LubeLogger herunterladen: „Settings“ → „Admin“ →
   „Manage Languages“ → „Get Translations“. Dafür braucht Home Assistant Internet.
+
+## Sensoren in Home Assistant
+
+Ist in Home Assistant ein MQTT-Broker eingerichtet (z. B. die App „Mosquitto broker“ mit der
+Integration „MQTT“), erscheint jedes Fahrzeug von selbst als Gerät. Einzustellen ist nichts, auch
+keine Zugangsdaten. Zu finden unter Einstellungen → Geräte & Dienste → MQTT.
+
+| Sensor | Bedeutung |
+|---|---|
+| Kilometerstand | höchster eingetragener Stand; bei Fahrzeugen mit Betriebsstunden „Betriebsstunden“ |
+| Kosten gesamt, Wartung, Reparatur, Upgrades, Kraftstoff, Gebühren | Summe aller Einträge; bei Elektrofahrzeugen „Kosten Strom“ |
+| Durchschnittsverbrauch | derselbe Wert wie auf dem LubeLogger-Dashboard über alle Jahre |
+| Letzter Verbrauch | jüngste Volltankung, für die sich ein Verbrauch berechnen lässt |
+| Letztes Tanken | Datum; bei Elektrofahrzeugen „Letztes Laden“ |
+| Nächste Erinnerung | Text der wichtigsten Erinnerung, überfällige zuerst. Attribute: `datum`, `tage`, `kilometer` (bzw. `meilen` oder `betriebsstunden`, jeweils der Rest) und `dringlichkeit` |
+| Überfällige Erinnerungen, Dringende Erinnerungen | Anzahl; „dringend“ zählt auch „sehr dringend“ |
+
+- **Nur lesend:** Home Assistant kann über diese Sensoren nichts in LubeLogger ändern. Die App
+  verschickt keine Benachrichtigungen und legt keine Automationen an.
+- **Aktualisierung:** etwa alle 5 Minuten. Ist die App gestoppt, sind die Sensoren „nicht
+  verfügbar“.
+- **„Unbekannt“** bedeutet, dass es dafür noch keinen Eintrag gibt, z. B. kein Tanken.
+- **Durchschnittsverbrauch am Anfang:** Vor der zweiten Volltankung kann er unrealistisch sein, weil
+  LubeLogger auch Teilfüllungen mitrechnet. Danach stimmt er.
+- **`tage`** zählt Kalendertage: 0 = heute, negative Werte = überfällig. LubeLogger stuft eine
+  Erinnerung schon am Fälligkeitstag als überfällig ein.
+- **Einheiten:** Kilometer oder Meilen und die Verbrauchseinheit folgen den Einstellungen in
+  LubeLogger, die Währung folgt dem Zahlenformat.
+- **Umbenennen** eines Fahrzeugs in LubeLogger ändert nur den Gerätenamen. Die Sensoren und ihr
+  Verlauf bleiben.
+- **Löschen** eines Fahrzeugs in LubeLogger entfernt nach einigen Minuten auch das Gerät in Home
+  Assistant.
+- **Privatsphäre:** Marke, Modell, die Werte oben und der Text der nächsten Erinnerung liegen beim
+  MQTT-Broker. Kennzeichen, Notizen und Anhänge überträgt die App nicht.
+- **Abschalten:** Option `mqtt` ausschalten und die App neu starten. Die Geräte bleiben als „nicht
+  verfügbar“ stehen und lassen sich unter Geräte & Dienste → MQTT löschen. Dasselbe gilt nach dem
+  Deinstallieren der App.
 
 ## Theme
 
@@ -94,6 +133,10 @@ bearbeiten und das Foto einmal neu hochladen.
 
 ## Bekannte Grenzen
 
+- Sensoren: Der Broker muss in Home Assistant als Dienst angemeldet sein (die App „Mosquitto
+  broker“ macht das von selbst), und die Integration „MQTT“ muss das Standard-Präfix
+  `homeassistant` für die automatische Erkennung verwenden.
+- Sensoren funktionieren nur, solange die LubeLogger-Anmeldung ausgeschaltet ist.
 - Nur Architektur amd64.
 - Kein Zugriff über einen eigenen Port oder von außerhalb von Home Assistant.
 - Live-Aktualisierung zwischen mehreren offenen Browsern (WebSocket) ist ausgeschaltet.
@@ -112,6 +155,7 @@ Im Reiter „Protokoll“ der App müssen nach dem Start diese Zeilen stehen:
 - `LubeLogger gestartet`
 - `nginx gestartet`
 - `Now listening on: http://127.0.0.1:8080`
+- mit MQTT-Broker außerdem `MQTT: Mit dem Broker verbunden.`
 
 Erscheint die Seite ohne Farben und Formatierung oder reagieren Schaltflächen nicht: App neu
 starten und die Seite im Browser neu laden (Strg+F5).
@@ -133,6 +177,11 @@ Häufige Meldungen:
 | `Ein Prozess hat sich beendet (Code …) – App wird gestoppt.` | LubeLogger oder nginx ist abgestürzt. Die Zeilen davor im Protokoll zeigen den Grund. |
 | `Theme … ist schon vorhanden und weicht ab – bleibt unverändert.` | Es gibt schon ein Theme mit diesem Namen, z. B. ein selbst hochgeladenes. Die App lässt es in Ruhe. Was zu tun ist, steht im Abschnitt „Theme“. |
 | `Übersetzung … ist schon vorhanden und weicht ab – bleibt unverändert.` | Es gibt schon eine geänderte Übersetzung mit diesem Namen. Die App lässt sie in Ruhe. Für die mitgelieferte Fassung die vorhandene löschen und die App neu starten. |
+| `MQTT: Kein MQTT-Broker eingerichtet. …` | Die App läuft ohne Sensoren. Sobald ein Broker da ist, verbindet sie sich von selbst. Wer keine Sensoren möchte, schaltet die Option `mqtt` aus. |
+| `MQTT: Der Broker lehnt die Zugangsdaten ab. …` | Die App holt sie jede Minute neu. Bleibt die Meldung, den Broker neu starten. |
+| `MQTT: In LubeLogger ist die Anmeldung eingeschaltet. …` | „Enable Authentication“ in LubeLogger ausschalten (siehe „Ersteinrichtung“). |
+| `MQTT: LubeLogger antwortet nicht richtig …` | Die Sensoren sind so lange „nicht verfügbar“. Bleibt die Meldung, die App neu starten. |
+| `MQTT-Programm hat sich beendet …` | Nur die Sensoren sind betroffen, die App startet das Programm neu. Wiederholt sich die Meldung, bitte ein Problem im Repo melden. |
 | `… options.json fehlt` | Die App-Optionen konnten nicht gelesen werden. App neu starten. |
 | `Storing keys in a directory '/root/.aspnet/DataProtection-Keys' that may not be persisted outside of the container …` | Harmlos. Allgemeiner Hinweis von ASP.NET Core. Die App leitet diesen Ordner in ihren Datenordner um; die Schlüssel bleiben bei Neustart und Update erhalten und sind im Backup. |
 | `Created translations directory` beim ersten Start | Harmlos. Schreibfehler in LubeLogger: Gemeint ist der Ordner `temp`. Alle Ordner werden richtig angelegt. |

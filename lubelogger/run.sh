@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Startskript der LubeLogger-App: verbindet die Datenordner mit /data,
 # startet LubeLogger und nginx und beendet die App, wenn einer der beiden stirbt.
+# Daneben läuft das MQTT-Programm für die Sensoren in Home Assistant.
 set -uo pipefail
 
 log() {
@@ -104,20 +105,52 @@ export ASPNETCORE_URLS=http://127.0.0.1:8080
 export LUBELOGGER_LOCALE_OVERRIDE="$LOCALE"
 export LUBELOGGER_WEB_SOCKET=false
 
+# Startet das MQTT-Programm und nach einem Absturz mit Pause neu. Es gehört nicht zu den
+# Prozessen, deren Ende die App stoppt. Ein Stopp-Signal reicht die Schleife weiter.
+mqtt_schleife() {
+    local kind="" code
+    trap 'kill -TERM "$kind" 2>/dev/null; wait "$kind" 2>/dev/null; exit 0' TERM INT
+    while true; do
+        python3 /usr/share/lubelogger-app/mqtt-sensoren.py &
+        kind=$!
+        wait "$kind"
+        code=$?
+        log "MQTT-Programm hat sich beendet (Code $code). Neustart in 30 Sekunden, LubeLogger läuft weiter."
+        sleep 30 &
+        kind=$!
+        wait "$kind"
+    done
+}
+
 cd /App || { log "FEHLER: /App fehlt."; exit 1; }
 
-./CarCareTracker &
+# LubeLogger und nginx brauchen das Supervisor-Token nicht: Damit ließe sich das
+# MQTT-Passwort abfragen.
+env -u SUPERVISOR_TOKEN -u HASSIO_TOKEN ./CarCareTracker &
 LL_PID=$!
 log "LubeLogger gestartet (PID $LL_PID)."
 
-nginx -g 'daemon off;' &
+env -u SUPERVISOR_TOKEN -u HASSIO_TOKEN nginx -g 'daemon off;' &
 NG_PID=$!
 log "nginx gestartet (PID $NG_PID)."
 
+# Nur ein ausdrückliches "false" schaltet ab; nach einem Update fehlt der Eintrag noch
+MQ_PID=""
+if [ "$(jq -r '.mqtt == false' "$OPTIONS_FILE")" = "true" ]; then
+    log "MQTT: ausgeschaltet (App-Option „mqtt“)."
+else
+    mqtt_schleife &
+    MQ_PID=$!
+fi
+
+stoppe_alle() {
+    kill -TERM $MQ_PID "$LL_PID" "$NG_PID" 2>/dev/null
+    wait $MQ_PID "$LL_PID" "$NG_PID" 2>/dev/null
+}
+
 beenden() {
     log "App wird beendet."
-    kill -TERM "$LL_PID" "$NG_PID" 2>/dev/null
-    wait "$LL_PID" "$NG_PID" 2>/dev/null
+    stoppe_alle
     exit 0
 }
 trap beenden TERM INT
@@ -125,8 +158,7 @@ trap beenden TERM INT
 wait -n "$LL_PID" "$NG_PID"
 CODE=$?
 log "Ein Prozess hat sich beendet (Code $CODE) – App wird gestoppt."
-kill -TERM "$LL_PID" "$NG_PID" 2>/dev/null
-wait "$LL_PID" "$NG_PID" 2>/dev/null
+stoppe_alle
 if [ "$CODE" -eq 0 ]; then
     CODE=1
 fi

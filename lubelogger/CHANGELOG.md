@@ -1,9 +1,14 @@
 # Changelog
 
-## Unveröffentlicht
+## 0.5.0 – 2026-12-25
 
+- Neu: Jedes Fahrzeug erscheint per MQTT als Gerät mit Sensoren in Home Assistant (Kilometerstand,
+  Kosten, Verbrauch, letztes Tanken, Erinnerungen). Nur lesend, keine Benachrichtigungen
+- Voraussetzung ist ein MQTT-Broker in Home Assistant; ohne Broker läuft die App wie bisher
+- Neue Optionen: `mqtt` (Standard: an) und `currency` (nur falls die Währung nicht erkannt wird)
 - Nahezu vollständige deutsche Übersetzung `Deutsch-komplett` wird mitgeliefert und steht zur Auswahl
 - QR-Symbol in den Dialogen ausgeblendet: Der Code führte zu einer Seite, die sich nicht öffnen lässt
+- LubeLogger 1.7.5 (unverändert)
 
 ## 0.4.1 – 2026-12-24
 

@@ -1,3 +1,4 @@
 *.sh text eol=lf
+*.py text eol=lf
 # Prüfsummen brauchen auf jedem System dieselben Zeilenenden
 uebersetzungen/* text eol=lf
