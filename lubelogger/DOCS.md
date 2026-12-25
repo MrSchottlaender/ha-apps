@@ -103,8 +103,8 @@ bearbeiten und das Foto einmal neu hochladen.
 - Hochgeladene Dateien dürfen höchstens 100 MB groß sein.
 - „Copy Link Address“ bei Anhängen und das Kopieren eines Pfads auf der API-Seite liefern nur
   den Pfad (z. B. `/documents/…`) ohne die Home-Assistant-Adresse.
-- QR-Codes enthalten die interne Seitenleisten-Adresse von Home Assistant. Sie funktionieren nur
-  auf Geräten, die in Home Assistant angemeldet sind.
+- QR-Codes gibt es nicht. Sie enthielten die interne Seitenleisten-Adresse von Home Assistant, die
+  auf anderen Geräten nicht funktioniert. Die App blendet das Symbol in den Dialogen deshalb aus.
 
 ## Fehlersuche
 

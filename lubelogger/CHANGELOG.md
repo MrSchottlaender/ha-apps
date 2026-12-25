@@ -1,5 +1,9 @@
 # Changelog
 
+## Unveröffentlicht
+
+- QR-Symbol in den Dialogen ausgeblendet: Der Code führte zu einer Seite, die sich nicht öffnen lässt
+
 ## 0.4.1 – 2026-12-24
 
 - Fahrzeugfoto: JPEG-Fotos werden vor dem Hochladen auf höchstens 1280 Pixel verkleinert

@@ -5,6 +5,7 @@
  *   2. Punkt als Komma in Dezimalfeldern
  *   3. Handy-Menü: Inhalt behält beim Öffnen seine Breite
  *   4. Fahrzeugfoto: vor dem Hochladen verkleinern
+ *   5. QR-Symbol in den Dialogen ausblenden
  * Für die Pfade unter Ingress ist ingress-helfer.js zuständig.
  * Die benötigten LubeLogger-Namen stehen in ingress-waechter.tsv (Zeilen HELFER).
  * Fehlt einer davon, schaltet sich nur die betroffene Funktion ab.
@@ -115,6 +116,15 @@
             bild.src = adresse;
         };
     }
+
+    // QR-Symbol: Der Code enthielte die Ingress-Adresse, die ohne laufende Sitzung in Home
+    // Assistant mit 401 antwortet. Eine Stilregel gilt auch für später geladene Dialoge.
+    function qrAusblenden() {
+        var stil = document.createElement('style');
+        stil.textContent = 'a[onclick*="createQR("] { display: none !important; }';
+        document.head.appendChild(stil);
+    }
+    try { qrAusblenden(); } catch (fehler) { console.warn('Oberflächen-Helfer: QR-Symbol', fehler); }
 
     document.addEventListener('DOMContentLoaded', function () {
         try { kopfzeile(); } catch (fehler) { console.warn('Oberflächen-Helfer: Kopfzeile', fehler); }

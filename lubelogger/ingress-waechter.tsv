@@ -113,6 +113,21 @@ HELFER	resizeThumbnailEnabled	wwwroot/js/shared.js	1
 HELFER	const sloader	wwwroot/js/loader.js	1
 HELFER	function showMobileNav()	wwwroot/js/shared.js	1
 HELFER	css('position', 'fixed')	wwwroot/js/shared.js	1
+HELFER	createQR(	Views/Vehicle/Collision/_CollisionRecordModal.cshtml	2
+HELFER	createQR(	Views/Vehicle/Equipment/_EquipmentRecordModal.cshtml	2
+HELFER	createQR(	Views/Vehicle/Gas/_GasModal.cshtml	2
+HELFER	createQR(	Views/Vehicle/Inspection/_InspectionRecordModal.cshtml	1
+HELFER	createQR(	Views/Vehicle/Inspection/_InspectionRecordViewModal.cshtml	1
+HELFER	createQR(	Views/Vehicle/Note/_NoteModal.cshtml	2
+HELFER	createQR(	Views/Vehicle/Odometer/_OdometerRecordModal.cshtml	2
+HELFER	createQR(	Views/Vehicle/Plan/_PlanRecordModal.cshtml	2
+HELFER	createQR(	Views/Vehicle/Reminder/_ReminderRecordModal.cshtml	2
+HELFER	createQR(	Views/Vehicle/Service/_ServiceRecordModal.cshtml	2
+HELFER	createQR(	Views/Vehicle/Supply/_SupplyRecordModal.cshtml	2
+HELFER	createQR(	Views/Vehicle/Tax/_TaxRecordModal.cshtml	2
+HELFER	createQR(	Views/Vehicle/Upgrade/_UpgradeRecordModal.cshtml	2
+HELFER	function createQR(	wwwroot/js/shared.js	1
+HELFER	<a class="ms-1 link-body-emphasis" onclick="	*	13
 HELFER	/images/{fileName}	Controllers/FilesController.cs	1
 KONTROLLE	location.assign	*	0
 KONTROLLE	location.replace	*	0
