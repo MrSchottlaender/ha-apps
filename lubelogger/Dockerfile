@@ -1,5 +1,5 @@
 # Basis: offizielles LubeLogger-Image, fest gepinnt (Update = diese Zeile ändern)
-FROM ghcr.io/hargata/lubelogger:v1.7.5
+FROM ghcr.io/hargata/lubelogger:v1.7.7
 
 # nginx (Ingress-Proxy), jq (liest die App-Optionen),
 # Python mit paho-mqtt (Sensoren für Home Assistant, Lizenz EPL-2.0/EDL-1.0)
