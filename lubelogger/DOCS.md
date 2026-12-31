@@ -4,7 +4,7 @@ LubeLogger ist ein Fahrzeugbuch für Wartungen, Reparaturen, Tankvorgänge, Kost
 Diese App startet das offizielle LubeLogger-Image unverändert und macht es über die
 Home-Assistant-Seitenleiste erreichbar.
 
-> **Vorabversion 0.5.0:** Die Oberfläche funktioniert über die Seitenleiste, ist aber noch
+> **Vorabversion 0.5.1:** Die Oberfläche funktioniert über die Seitenleiste, ist aber noch
 > nicht vollständig getestet (siehe „Bekannte Grenzen“). Bitte noch keine echten Daten eingeben.
 
 ## Installation
@@ -117,7 +117,8 @@ Die App ändert einige Kleinigkeiten im Browser. LubeLogger selbst bleibt unver�
 - **Fahrzeugfoto:** JPEG-Fotos werden vor dem Hochladen auf höchstens 1280 Pixel (längste Seite)
   verkleinert. Kameradaten und Aufnahmeort entfallen dabei. Kleinere Fotos und PNG-Dateien bleiben
   unverändert. Ist in LubeLogger „Resize Vehicle Thumbnails“ eingeschaltet, gilt stattdessen diese
-  Einstellung.
+  Einstellung. LubeLogger nimmt nur `.jpg`, `.jpeg` und `.png` an. Bei anderen Formaten erscheint
+  keine Meldung, das bisherige Foto bleibt.
 - **Fotos im Browser:** Der Browser behält Fahrzeugfotos 7 Tage, damit sie nicht bei jedem
   Seitenaufruf neu geladen werden. Ein neu hochgeladenes Foto erscheint trotzdem sofort.
 
@@ -137,6 +138,12 @@ bearbeiten und das Foto einmal neu hochladen.
   broker“ macht das von selbst), und die Integration „MQTT“ muss das Standard-Präfix
   `homeassistant` für die automatische Erkennung verwenden.
 - Sensoren funktionieren nur, solange die LubeLogger-Anmeldung ausgeschaltet ist.
+- Ersatzteile: Wurde ein Ersatzteil in einem Eintrag verwendet und danach gelöscht, lässt es sich
+  nicht mehr aus dem Eintrag entfernen (Fehler in LubeLogger 1.7.7). Beim Speichern passiert dann
+  sichtbar nichts, und keine Änderung am Eintrag wird übernommen. Dann die Seite neu laden und das
+  gelöschte Ersatzteil im Eintrag stehen lassen. Wurden im selben Schritt neue Ersatzteile
+  ausgewählt, sind sie trotzdem bei jedem Versuch vom Bestand abgezogen worden: Menge und Kosten
+  dort prüfen und von Hand korrigieren.
 - Nur Architektur amd64.
 - Kein Zugriff über einen eigenen Port oder von außerhalb von Home Assistant.
 - Live-Aktualisierung zwischen mehreren offenen Browsern (WebSocket) ist ausgeschaltet.

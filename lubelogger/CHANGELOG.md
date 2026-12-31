@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.5.1 – 2026-12-31
+
+- Anhänge mit großgeschriebener Endung (z. B. `.JPG`) lassen sich jetzt hochladen
+- Beträge mit mehr als drei Nachkommastellen werden angenommen
+- Fahrzeugfoto: Nur noch `.jpg`, `.jpeg` und `.png` möglich. Andere Formate werden ohne Meldung abgelehnt
+- Bekannt, neu mit dieser Version: Ein inzwischen gelöschtes Ersatzteil lässt sich nicht mehr aus einem
+  Eintrag entfernen (Fehler in LubeLogger, siehe Dokumentation, „Bekannte Grenzen“)
+- LubeLogger 1.7.7 (bisher 1.7.5), mit Sicherheitskorrekturen
+
 ## 0.5.0 – 2026-12-25
 
 - Neu: Jedes Fahrzeug erscheint per MQTT als Gerät mit Sensoren in Home Assistant (Kilometerstand,

@@ -1,4 +1,4 @@
-# Wächter-Liste der Ingress-Regeln (nginx.conf, R1-R11) für LubeLogger v1.7.5
+# Wächter-Liste der Ingress-Regeln (nginx.conf, R1-R11) für LubeLogger v1.7.7
 # Jede Zeile: Regel, gesuchter Text (wörtlich), Datei im LubeLogger-Quellcode (hargata/lubelog), erwartete Anzahl.
 # Ändert sich bei einer neuen LubeLogger-Version eine Anzahl oder kommt eine Datei dazu,
 # müssen die Regeln in nginx.conf geprüft werden. Durchsucht: Views/, wwwroot/js/, wwwroot/css/.

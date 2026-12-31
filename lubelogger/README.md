@@ -3,7 +3,7 @@
 Fahrzeugbuch für Home Assistant: Wartungen, Reparaturen, Tankvorgänge, Kosten und Erinnerungen
 für alle Fahrzeuge an einem Ort.
 
-> **Vorabversion 0.5.0:** Die Oberfläche funktioniert über die HA-Seitenleiste, ist aber noch
+> **Vorabversion 0.5.1:** Die Oberfläche funktioniert über die HA-Seitenleiste, ist aber noch
 > nicht vollständig getestet. Bitte noch keine echten Daten eingeben.
 
 ## Besonderheiten
@@ -21,7 +21,7 @@ für alle Fahrzeuge an einem Ort.
 
 ## Herkunft
 
-Inoffizielle App. Sie nutzt unverändert das offizielle Image `ghcr.io/hargata/lubelogger:v1.7.5`
+Inoffizielle App. Sie nutzt unverändert das offizielle Image `ghcr.io/hargata/lubelogger:v1.7.7`
 des Projekts [LubeLogger](https://github.com/hargata/lubelog) und ergänzt nur einen kleinen
 Proxy (nginx), ein Startskript, ein Programm für die Sensoren (MQTT), ein Theme, eine Übersetzung
 und zwei kleine Browser-Helfer: einen, damit die Seiten über die HA-Seitenleiste richtig laden, und
